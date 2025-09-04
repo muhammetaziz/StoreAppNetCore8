@@ -1,0 +1,17 @@
+﻿<!doctype html>
+<html lang="en">
+@await Component.InvokeAsync("AdminLayoutHeaderVC")
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <div class="app-wrapper">
+        @await Component.InvokeAsync("AdminLayoutNavbarVC")
+        @await Component.InvokeAsync("AdminLayoutSidebarVC")
+        <main class="app-main">
+            @RenderBody()
+        </main>
+        @await Component.InvokeAsync("AdminLayoutFooterVC")
+    </div>
+</body>
+</html>
+
+@await Component.InvokeAsync("AdminLayoutScriptVC")
+

@@ -32,6 +32,11 @@ namespace StoreApp.Data.Concrete
             _context.Products.Add(entity);
         }
 
+        public void DeleteProduct(Product entity)
+        {
+            _context.Products.Remove(entity);
+            _context.SaveChanges();
+        } 
         public IEnumerable<Product> GetProductByCategory(string category, int page, int pageSize)
         {
             var products = Products;
@@ -46,6 +51,12 @@ namespace StoreApp.Data.Concrete
         public int GetProductCount(string category)
         {
             return category == null ? Products.Count() : Products.Include(p => p.Categories).Where(p => p.Categories.Any(a => a.Url == category)).Count();
+        }
+
+        public void UpdateProduct(Product entity)
+        {
+            _context.Products.Update(entity);
+            _context.SaveChanges();
         }
     }
 }
